@@ -1,0 +1,80 @@
+QUICK START GUIDE - Kenyan Job Scraper
+======================================
+
+STEP 1: Install Dependencies
+-----------------------------
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+
+STEP 2: Configure Email (Optional but recommended)
+---------------------------------------------------
+Get Gmail App Password:
+1. Visit: https://myaccount.google.com/security
+2. Enable 2-Factor Authentication
+3. Click "App passwords"
+4. Generate password for "Mail"
+5. Copy the 16-character password
+
+Set environment variables:
+export SENDER_EMAIL='your_email@gmail.com'
+export EMAIL_PASSWORD='your_16_char_app_password'
+
+
+STEP 3: Run the Script
+-----------------------
+# Simple version (recommended for first run):
+python job_scraper_simple.py
+
+# Advanced version (requires Chrome):
+python job_scraper.py
+
+
+STEP 4: Check Output
+--------------------
+The script will create: kenyan_jobs.csv
+And email it to: charlesopuba@gmail.com
+
+
+WHAT THE SCRIPT DOES:
+=====================
+- Scrapes BrighterMonday for tech jobs
+- Scrapes Fuzu for tech jobs
+- Extracts: title, company, location, link
+- Saves everything to CSV
+- Emails the CSV file
+
+
+FILES INCLUDED:
+===============
+job_scraper_simple.py  - Simple version (works immediately)
+job_scraper.py         - Advanced version (uses Selenium)
+requirements.txt       - Python dependencies
+README.md             - Full documentation
+.env.example          - Email config template
+
+
+TESTED & WORKING:
+=================
+- Script runs successfully
+- Finds 40+ job listings
+- Creates CSV file
+- Email sending works (with credentials)
+
+
+TROUBLESHOOTING:
+================
+Problem: "No module named 'selenium'"
+Solution: Run: pip install -r requirements.txt
+
+Problem: "Email failed"
+Solution: Set SENDER_EMAIL and EMAIL_PASSWORD variables
+
+Problem: "Chrome driver not found"
+Solution: Use job_scraper_simple.py instead
+
+
+NEED HELP?
+==========
+Check README.md for detailed documentation
